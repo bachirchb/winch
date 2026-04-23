@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <header>
+      <img src="./vinc/logots.svg" alt="TS logo">
+      <nav class="navigation">
+         </header>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Check List winch crane</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<script>
+function sendToGroup() {
+
+    let message =
+`Check List winch crane
+Operateur: TEST
+Date: ${new Date().toLocaleDateString()}
+Rapport complet en cours...`;
+
+    let groupLink = "https://chat.whatsapp.com/XXXXXXXXXXXX";
+
+    let url = groupLink + "?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
+}
+function sendWhatsApp() {
+
+    let nom = document.querySelector('input[type="text"]').value;
+    let date = document.querySelector('input[type="date"]').value;
+
+    let message =
+`Check winch crane
+
+Nom opérateur: ${nom}
+Date: ${date}
+
+Veuillez consulter le rapport.`;
+
+    let phone = "213540402165"; // ضع رقمك بدون +
+
+    let url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
+}
+</script>
+<body>
+
+<div class="container" id="report">
+
+<h1>Check winch crane</h1>
+
+<div class="info">
+
+<div>
+<label>Nam operator</label>
+<input type="text" placeholder="Nam....">
+</div>
+<div>
+<label>shift</label>
+<input type="text" placeholder="shift....">
+</div>
+
+<div>
+<label>Date</label>
+<input type="date">
+</div>
+
+</div>
+
+<table>
+<tr>
+<th>Équipement</th>
+<th>État</th>
+<th>Remarque</th>
+</tr>
+
+<tr>
+<td>Work area and 5S</td>
+<td>
+<select>
+<option>OK</option>
+<option>not ok</option>
+
+</select>
+</td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Control box (operation, cleanliness, etc.)</td>
+<td>
+<select>
+<option>OK</option>
+<option>not ok</option>
+</select>
+</td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Lifting cable (winding, signs of wear, etc.)</td>
+<td>
+<select>
+<option>OK</option>
+<option>not ok</option>
+
+</select>
+</td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Oil leaks</td>
+<td>
+<select>
+<option>no leakage</option>
+<option>leakage</option>
+</select>
+</td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Emergency stop button</td>
+<td>
+<select>
+<option>OK</option>
+<option>not work</option>
+</select>
+</td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Overhead crane movements</td>
+<td>
+<select>
+<option>OK</option>
+<option>not ok</option>
+</select>
+</td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Overhead crane brakes</td>
+<td>
+<select>
+<option>OK</option>
+<option>not ok</option>
+
+</select>
+</td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Radio Communication</td>
+<td>
+<select>
+<option>OK</option>
+<option>not ok</option>
+
+</select>
+</td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Lifting and rigging accessories (slings, shackles, lifting clamps, etc.)</td>
+<td>
+<select>
+<option>OK</option>
+<option>not ok</option>
+</select>
+</td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Klaxon</td>
+<td>
+<select>
+<option>OK</option>
+<option>Défectueux</option>
+</select>
+</td>
+<td><input type="text"></td>
+</tr>
+
+</table>
+
+<textarea rows="4" placeholder="Observations générales..."></textarea>
+
+<div class="buttons">
+<button class="whatsapp-btn" onclick="sendWhatsApp()">Envoyer WhatsApp</button>
+<button class="print-btn" onclick="window.print()">Imprimer</button>
+<button class="pdf-btn" onclick="savePDF()">Enregistrer PDF</button>
+</div>
+
+</div>
+
+<script>
+function savePDF() {
+    const element = document.getElementById("report");
+
+    const options = {
+        margin: 0.5,
+        filename: 'Checklist_Pont_Roulant.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+    };
+
+    html2pdf().set(options).from(element).save();
+}
+</script>
+
+</body>
+</html>

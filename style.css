@@ -1,0 +1,114 @@
+body{
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#0b1f4d,#ffffff);
+    padding:10px;
+}
+
+header {
+  display: inline-flexbox;
+  justify-content: left;
+  align-items: center;
+  margin: 0rem auto;
+  max-width: 150px;
+}
+.navigation ul {
+  display: list-item;
+  list-style-type: none;
+  gap: 2rem;
+}
+.container{
+    max-width:900px;
+    margin:auto;
+    background:#b3b3b8;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 0 10px rgba(0,0,0,0.12);
+}
+
+h1{
+    text-align:center;
+    color:#003366;
+    margin-bottom:25px;
+}
+
+.info{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+label{
+    font-weight:bold;
+    margin-bottom:6px;
+    display:block;
+}
+
+input, select, textarea{
+    font-weight:bold;
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    box-sizing:border-box;
+}
+
+table{
+    font-weight:bold;
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th, td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#c00101;
+    color:white;
+}
+
+textarea{
+    margin-top:20px;
+    resize:vertical;
+}
+
+.buttons{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin-top:20px;
+}
+
+button{
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    color:white;
+    cursor:pointer;
+}
+.whatsapp-btn{
+    background:#25D366;
+}
+.print-btn{
+    background:#0077cc;
+}
+
+.pdf-btn{
+    background:#009933;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+@media(max-width:1100px){
+    .info,
+    .buttons{
+        grid-template-columns:1fr;
+    }
+}
